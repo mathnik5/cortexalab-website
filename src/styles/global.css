@@ -26,7 +26,25 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Film grain over the whole page. Large flat surfaces read as printed rather
+   than as untouched vector fills. Sits above everything but takes no input. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  pointer-events: none;
+  background-image: var(--noise);
+  opacity: 0.032;
+}
+
+/* The mobile menu toggles this. Without it the page scrolls away behind the
+   open panel. */
+body.menu-open {
+  overflow: hidden;
 }
 
 img,
@@ -60,11 +78,18 @@ h2,
 h3,
 h4 {
   font-family: var(--ff-display);
-  font-weight: 600;
+  font-weight: var(--fw-display);
   line-height: var(--lh-tight);
-  letter-spacing: -0.02em;
+  letter-spacing: var(--track-display);
   text-wrap: balance;
   color: var(--c-text);
+}
+
+/* Smaller headings need less negative tracking to stay legible. */
+h3,
+h4 {
+  letter-spacing: -0.018em;
+  line-height: 1.2;
 }
 
 p {
@@ -85,17 +110,40 @@ p {
   padding-inline: var(--gutter);
 }
 
+/* Bottom padding runs slightly longer than top — optically even, not
+   mathematically even. */
 .section {
-  padding-block: var(--section-pad);
+  padding-block: var(--section-pad) calc(var(--section-pad) * 1.12);
 }
 
+/* Sections are separated by a rule and by space, never by alternating
+   background tints. One tonal band per page (the CTA) is enough. */
+.section--ruled {
+  border-top: 1px solid var(--c-border);
+}
+
+/* Section label. A short accent rule instead of the accent-coloured
+   all-caps text that was doing this job before. Use at most twice a page. */
 .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: max-content;
+  max-width: 100%;
   font-family: var(--ff-mono);
   font-size: var(--fs-eyebrow);
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--c-accent);
+  letter-spacing: var(--track-label);
+  color: var(--c-text-muted);
+}
+
+.eyebrow::before {
+  content: '';
+  flex: none;
+  width: 1.6rem;
+  height: 1px;
+  background: var(--c-accent);
 }
 
 .lead {
@@ -130,7 +178,11 @@ p {
 }
 
 .on-ink .eyebrow {
-  color: var(--c-accent-300);
+  color: var(--c-text-onink-muted);
+}
+
+.on-ink .eyebrow::before {
+  background: var(--c-accent-300);
 }
 
 .on-ink a {
@@ -156,25 +208,32 @@ p {
   top: -64px;
   z-index: 200;
   background: var(--c-accent);
-  color: #fff;
+  color: var(--c-on-accent);
   padding: 0.6rem 1rem;
-  border-radius: var(--r-chip);
+  border-radius: var(--r-md);
   transition: top var(--t-base) var(--ease);
 }
 
 .skip-link:focus {
   top: var(--sp-4);
-  color: #fff;
+  color: var(--c-on-accent);
 }
 
-/* --- Scroll reveal --- */
+/* --- Scroll reveal ---------------------------------------------------------
+   Reserved for section headers and grids of cards. Body copy is simply
+   present when you get to it; animating a paragraph in adds nothing.
+   Travel distance scales with the size of the thing moving. */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(14px);
   transition:
     opacity var(--t-slow) var(--ease),
     transform var(--t-slow) var(--ease);
   will-change: opacity, transform;
+}
+
+[data-reveal='lg'] {
+  transform: translateY(26px);
 }
 
 [data-reveal].is-visible {
@@ -184,7 +243,7 @@ p {
 
 [data-reveal-stagger] > * {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(16px);
   transition:
     opacity var(--t-slow) var(--ease),
     transform var(--t-slow) var(--ease);
@@ -196,11 +255,11 @@ p {
 }
 
 [data-reveal-stagger].is-visible > *:nth-child(1) { transition-delay: 0ms; }
-[data-reveal-stagger].is-visible > *:nth-child(2) { transition-delay: 80ms; }
-[data-reveal-stagger].is-visible > *:nth-child(3) { transition-delay: 160ms; }
-[data-reveal-stagger].is-visible > *:nth-child(4) { transition-delay: 240ms; }
-[data-reveal-stagger].is-visible > *:nth-child(5) { transition-delay: 320ms; }
-[data-reveal-stagger].is-visible > *:nth-child(6) { transition-delay: 400ms; }
+[data-reveal-stagger].is-visible > *:nth-child(2) { transition-delay: 70ms; }
+[data-reveal-stagger].is-visible > *:nth-child(3) { transition-delay: 140ms; }
+[data-reveal-stagger].is-visible > *:nth-child(4) { transition-delay: 210ms; }
+[data-reveal-stagger].is-visible > *:nth-child(5) { transition-delay: 280ms; }
+[data-reveal-stagger].is-visible > *:nth-child(6) { transition-delay: 350ms; }
 
 @media (prefers-reduced-motion: reduce) {
   html {

@@ -5,6 +5,13 @@ import Button from './Button.astro';
 import Icon from './Icon.astro';
 
 const navLinks = links.nav;
+
+/* Mark the section you are currently in. /products/anything still lights up
+   Products, so deeper pages never lose the trail. */
+/* build.format is 'file', so pathname arrives as '/about.html'. Normalise the
+   same way Seo.astro does for canonicals. */
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
 ---
 <header class="nav" data-nav>
   <div class="container nav__inner">
@@ -15,7 +22,9 @@ const navLinks = links.nav;
 
     <nav class="nav__links" aria-label="Primary">
       {navLinks.map((l) => (
-        <a href={l.href} class="nav__link">{l.label}</a>
+        <a href={l.href} class="nav__link" aria-current={isCurrent(l.href) ? 'page' : undefined}>
+          {l.label}
+        </a>
       ))}
     </nav>
 
@@ -34,7 +43,9 @@ const navLinks = links.nav;
   <div class="nav__mobile" id="mobile-menu" data-menu>
     <nav aria-label="Mobile">
       {navLinks.map((l) => (
-        <a href={l.href} class="nav__mlink">{l.label}</a>
+        <a href={l.href} class="nav__mlink" aria-current={isCurrent(l.href) ? 'page' : undefined}>
+          {l.label}
+        </a>
       ))}
       <Button href={links.planneat.site} variant="primary" external store="planneat" placement="nav-mobile" class="nav__mcta">
         View PlanNEat
@@ -90,11 +101,26 @@ const navLinks = links.nav;
     margin-right: var(--sp-6);
   }
   .nav__link {
+    position: relative;
     color: var(--c-text-muted);
     font-size: var(--fs-small);
     font-weight: 500;
+    padding-block: 0.15rem;
   }
   .nav__link:hover { color: var(--c-text); }
+  .nav__link:active { color: var(--c-accent); }
+
+  /* Where you are: a rule under the label, in the accent. */
+  .nav__link[aria-current='page'] { color: var(--c-text); }
+  .nav__link[aria-current='page']::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.35rem;
+    height: 1.5px;
+    background: var(--c-accent);
+  }
 
   .nav__toggle {
     display: none;
@@ -103,7 +129,9 @@ const navLinks = links.nav;
     color: var(--c-text);
     cursor: pointer;
     padding: 0.3rem;
+    transition: color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
   }
+  .nav__toggle:active { transform: scale(0.92); }
   .nav__toggle .i-close { display: none; }
   .nav__toggle[aria-expanded='true'] .i-menu { display: none; }
   .nav__toggle[aria-expanded='true'] .i-close { display: block; }
@@ -117,21 +145,25 @@ const navLinks = links.nav;
     .nav__cta { display: none; }
     .nav__toggle { display: inline-flex; }
 
+    /* Animating grid rows 0fr -> 1fr measures the real content height, so
+       adding a nav item can never clip the panel the way a fixed max-height
+       would. */
     .nav__mobile {
-      display: block;
-      max-height: 0;
-      overflow: hidden;
+      display: grid;
+      grid-template-rows: 0fr;
       border-top: 1px solid transparent;
-      transition: max-height var(--t-slow) var(--ease), border-color var(--t-slow) var(--ease);
+      transition: grid-template-rows var(--t-slow) var(--ease), border-color var(--t-slow) var(--ease);
     }
     .nav__mobile.is-open {
-      max-height: 360px;
+      grid-template-rows: 1fr;
       border-top-color: var(--c-border);
     }
     .nav__mobile nav {
       display: flex;
       flex-direction: column;
       gap: var(--sp-2);
+      min-height: 0;
+      overflow: hidden;
       padding: var(--sp-4) var(--gutter) var(--sp-6);
     }
     .nav__mlink {
@@ -140,6 +172,10 @@ const navLinks = links.nav;
       padding: 0.6rem 0;
       border-bottom: 1px solid var(--c-border);
     }
+    .nav__mlink[aria-current='page'] {
+      color: var(--c-accent);
+    }
+    .nav__mlink:active { color: var(--c-accent); }
     .nav__mcta { margin-top: var(--sp-4); align-self: flex-start; }
   }
 </style>

@@ -60,16 +60,16 @@ export const products: Product[] = [
   },
   {
     id: 'habit',
-    name: 'Productivity app',
+    name: 'GetSorted',
     status: 'coming-soon',
-    badge: 'IN ALPHA · COMING SOON',
+    badge: 'IN ALPHA',
     tagline: 'Tasks, habits, and time in one app.',
-    body: 'Most of us juggle a to-do app, a habit tracker, and a time tracker. Our second product brings all three together: see what is pending, save the history every time you finish, and have the time blocked into your calendar automatically. Under it is a scoring system built for real life, not an idealised one.',
-    chips: ['Tasks + habits + time', 'Daily completion %', 'Non-streak scoring', 'Auto time-blocking'],
+    body: 'Most people run a to-do app, a habit tracker and a timer separately. GetSorted is all three: finish something and it saves the completion, logs the effort, and blocks the time into your calendar. The scoring underneath assumes you will miss days.',
+    chips: ['Tasks, habits, timer', 'Effort logging', 'Non-streak scoring', 'Auto time-blocking'],
     features: [
       {
         title: 'One app, three jobs',
-        body: 'Tasks, habits, and time tracking in a single place. Finish something and its completion history is saved while the time is blocked into your calendar, with no switching between apps.',
+        body: 'Tasks, habits and time tracking in a single place. Finish something and its completion history is saved while the time is blocked into your calendar, with no switching between apps.',
       },
       {
         title: 'Three kinds of targets',
@@ -98,4 +98,4 @@ export const products: Product[] = [
 ];
 
 export const planneat = products[0];
-export const habitApp = products[1];
+export const getSorted = products[1];

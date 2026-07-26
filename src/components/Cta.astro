@@ -6,20 +6,42 @@ import NeuralBackdrop from './NeuralBackdrop.astro';
 interface Props {
   title: string;
   lead: string;
+  /** Each page asks for a different thing — defaults point at PlanNEat. */
+  primaryLabel?: string;
+  primaryHref?: string;
+  primaryExternal?: boolean;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+  placement?: string;
 }
-const { title, lead } = Astro.props;
+const {
+  title,
+  lead,
+  primaryLabel = 'Open PlanNEat',
+  primaryHref = links.planneat.site,
+  primaryExternal = true,
+  secondaryLabel = 'Get in touch',
+  secondaryHref = '/contact',
+  placement = 'cta',
+} = Astro.props;
 ---
 <section class="cta on-ink">
-  <div class="cta__edge" aria-hidden="true"></div>
   <NeuralBackdrop variant="ink" />
-  <div class="container cta__inner" data-reveal>
+  <div class="container cta__inner" data-reveal="lg">
     <h2 class="h2">{title}</h2>
     <p class="lead">{lead}</p>
     <div class="cta__actions">
-      <Button href={links.planneat.site} variant="primary" icon="arrow-right" external store="planneat" placement="cta">
-        Explore {''}PlanNEat
+      <Button
+        href={primaryHref}
+        variant="primary"
+        icon="arrow-right"
+        external={primaryExternal}
+        store={primaryExternal ? 'planneat' : undefined}
+        placement={placement}
+      >
+        {primaryLabel}
       </Button>
-      <Button href="/contact" variant="onink">Get in touch</Button>
+      <Button href={secondaryHref} variant="onink">{secondaryLabel}</Button>
     </div>
   </div>
 </section>
@@ -29,13 +51,6 @@ const { title, lead } = Astro.props;
     position: relative;
     overflow: hidden;
     padding-block: var(--section-pad);
-  }
-  .cta__edge {
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 3px;
-    background: var(--grad-cortex);
-    z-index: 2;
   }
   .cta__inner {
     position: relative;

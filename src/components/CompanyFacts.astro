@@ -10,11 +10,11 @@ interface Props {
 const { onInk = false } = Astro.props;
 ---
 <div class={`facts ${onInk ? 'facts--ink' : ''}`}>
-  <div class="facts__intro" data-reveal>
+  <div class="facts__intro">
     <Icon name="building" size={24} class="facts__icon" />
     <p>
-      {site.legalName} is a private limited company registered in India, building
-      and operating consumer software products including {site.appName}.
+      {site.legalName} is a private limited company registered in India. It owns
+      and operates both apps: {site.appName} and {site.secondAppName}.
     </p>
   </div>
   <dl class="facts__list" data-reveal-stagger>

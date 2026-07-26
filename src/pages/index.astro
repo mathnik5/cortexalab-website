@@ -3,17 +3,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import ProductCard from '../components/ProductCard.astro';
 import CompanyFacts from '../components/CompanyFacts.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
 import Cta from '../components/Cta.astro';
 import Button from '../components/Button.astro';
 import Icon from '../components/Icon.astro';
-import Badge from '../components/Badge.astro';
 import NeuralBackdrop from '../components/NeuralBackdrop.astro';
 import HeroShowcase from '../components/HeroShowcase.astro';
 
 import { site, placeholders, addressParts } from '../data/site';
 import { links } from '../data/links';
 import { products } from '../data/products';
-import { stats, process, capabilities } from '../data/company';
+import { capabilities } from '../data/company';
 
 const orgJsonLd = {
   '@context': 'https://schema.org',
@@ -30,74 +30,65 @@ const orgJsonLd = {
   sameAs: [links.planneat.site, links.planneat.googlePlay, links.planneat.appStore],
 };
 
-const title = 'CortexaLab | AI-native productivity tools';
+const title = 'CortexaLab | Productivity apps from a one-person studio';
 const description = site.description;
 ---
 <BaseLayout title={title} description={description} jsonLd={orgJsonLd}>
-  <!-- 7.2 Hero -->
   <section class="hero">
     <NeuralBackdrop variant="light" />
     <div class="container hero__inner">
       <div class="hero__copy" data-reveal-stagger>
-        <p class="eyebrow">An independent AI product studio</p>
-        <h1 class="hero__h1">AI-native tools for the friction of everyday life.</h1>
+        <p class="eyebrow">A two-app studio in Bengaluru</p>
+        <h1 class="hero__h1">Apps that make the small decisions for you.</h1>
         <p class="lead hero__lead">
-          CortexaLab is a one-founder studio building productivity apps where AI
-          does the tedious thinking, so you don't have to. We build the software,
-          and we use AI to build it, end to end.
+          CortexaLab is one person. {site.appName} plans a week of Indian meals and
+          writes the grocery list. {site.secondAppName} keeps tasks, habits and time
+          in one place. Both use AI where it saves real work, and nowhere else.
         </p>
         <div class="hero__actions">
-          <Button href="#products" variant="primary" icon="arrow-down">Explore our products</Button>
-          <Button href="/about" variant="secondary">How we build</Button>
+          <Button href="#products" variant="primary" icon="arrow-down">See both apps</Button>
+          <Button href="/about" variant="ghost" icon="arrow-right">How they get built</Button>
         </div>
         <p class="hero__trust">
-          Makers of {site.appName}, live on Google Play and the App Store.
+          {site.appName} is free on Google Play and the App Store.
+          {site.secondAppName} is in alpha.
         </p>
       </div>
-      <div class="hero__visual" data-reveal>
+      <div class="hero__visual">
         <HeroShowcase />
       </div>
     </div>
   </section>
 
-  <!-- 7.3 Stat strip -->
-  <section class="stats">
-    <div class="container stats__grid" data-reveal-stagger>
-      {stats.map((s) => (
-        <div class="stat">
-          <span class="stat__value">{s.value}</span>
-          <span class="stat__label">{s.label}</span>
-        </div>
+  <!-- What we build. Rules run the full width of the viewport; the words stay
+       in the container. -->
+  <section class="section section--ruled caps">
+    <div class="container">
+      <SectionHeader
+        title="Two apps, both aimed at a chore you repeat every week."
+        lead="Deciding what to cook. Remembering what you meant to do. Working out where the time went. These are small problems that recur forever, so we pick one, build an app that handles it, and stop there."
+      />
+    </div>
+    <div class="cap__list" data-reveal-stagger>
+      {capabilities.map((c) => (
+        <article class="cap">
+          <div class="container cap__inner">
+            <h3 class="cap__title">
+              <Icon name={c.icon} size={19} class="cap__icon" />
+              <span>{c.title}</span>
+            </h3>
+            <p class="cap__body">{c.body}</p>
+          </div>
+        </article>
       ))}
     </div>
   </section>
 
-  <!-- 7.4 What we build -->
-  <section class="section">
-    <div class="container">
-      <SectionHeader
-        eyebrow="What we do"
-        title="We turn everyday friction into quiet, intelligent software."
-        lead="Most days are full of small, repetitive decisions that drain time and attention. CortexaLab builds focused apps that take those decisions off your plate using AI, then get out of your way. No bloat, no dashboards to manage, no gimmicks."
-      />
-      <div class="cap__grid" data-reveal-stagger>
-        {capabilities.map((c) => (
-          <div class="cap">
-            <span class="cap__icon"><Icon name={c.icon} size={22} /></span>
-            <h3 class="cap__title">{c.title}</h3>
-            <p class="cap__body">{c.body}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- 7.5 Products -->
-  <section id="products" class="section section--alt">
+  <section id="products" class="section">
     <div class="container">
       <SectionHeader
         eyebrow="Our products"
-        title="Apps that are already in people's hands."
+        title="One shipped, one in alpha."
       />
       <div class="prod__grid" data-reveal-stagger>
         {products.map((p) => <ProductCard product={p} placement="home" />)}
@@ -105,87 +96,72 @@ const description = site.description;
     </div>
   </section>
 
-  <!-- 7.6 How we build -->
   <section class="section studio">
     <div class="container studio__inner">
       <div class="studio__copy">
         <SectionHeader
-          eyebrow="How we build"
-          title="One founder. A stack of AI copilots. Apps that actually ship."
+          title="One person builds all of it."
         />
-        <div class="studio__prose" data-reveal>
+        <div class="studio__prose">
           <p class="lead">
-            CortexaLab is deliberately small. A single founder designs, builds, and
-            ships every product, working alongside modern AI coding tools as a full
-            production team. It's a new way to make software: lean, fast, and
-            AI-native from the first line of code to the last pixel.
+            {site.founder} does the product design, the engineering, the copy, the
+            store listings and the support email for both apps. AI tools do the
+            volume work: Codex, Cursor and Claude Code write code, draft copy and
+            prepare releases.
           </p>
           <p>
-            AI doesn't just live inside our apps; it's how we make them. Product
-            design, engineering, copy, and release work are all AI-augmented, using
-            tools like Codex, Cursor, and Claude Code. That's how one person ships
-            polished, store-grade apps on two platforms, and keeps shipping.
-          </p>
-          <p>
-            We think this is what the next generation of software companies looks
-            like: small teams with enormous leverage, focused on doing a few things
-            exceptionally well.
+            That is the whole company. It means fewer features than a funded team
+            would ship, and it means the person who wrote the code is the one who
+            reads your support email.
           </p>
           <p class="studio__honesty">
-            <Icon name="check" size={16} /> AI assists; the founder stays in control.
-            Every decision is human-reviewed.
+            <Icon name="check" size={16} /> Every release is read and approved by a
+            person before it reaches the stores.
           </p>
         </div>
       </div>
 
-      <ol class="steps" data-reveal-stagger>
-        {process.map((step) => (
-          <li class="step">
-            <span class="step__n">{step.n}</span>
-            <div>
-              <h3 class="step__title">{step.title}</h3>
-              <p class="step__body">{step.body}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
+      <div class="studio__steps">
+        <h3 class="studio__stepsh">How a product gets made</h3>
+        <ProcessSteps />
+      </div>
     </div>
   </section>
 
-  <!-- 7.7 Why AI-native -->
   <section class="section belief">
-    <div class="container belief__inner" data-reveal>
-      <p class="eyebrow">Our approach</p>
-      <h2 class="h2 belief__h">Software should think, so you don't have to.</h2>
+    <div class="container belief__inner" data-reveal="lg">
+      <h2 class="h2 belief__h">One test decides whether a feature ships.</h2>
       <p class="lead belief__lead">
-        We believe the best everyday tools quietly absorb effort. Each CortexaLab
-        app is built around a simple test: does the AI remove a real chore, or is
-        it just there for show? If it's the latter, it doesn't ship.
+        Does it remove a chore someone actually repeats, or is it there so the
+        store listing can say AI? If it is the second one, it does not ship. That
+        is why {site.appName} leaves quantities to you: guessing them badly would
+        be worse than not guessing at all.
       </p>
     </div>
   </section>
 
-  <!-- 7.8 Company / legitimacy -->
-  <section class="section section--alt">
+  <section class="section">
     <div class="container">
-      <SectionHeader eyebrow="The company" title={site.legalName} />
+      <SectionHeader title={site.legalName} />
       <CompanyFacts />
     </div>
   </section>
 
-  <!-- 7.9 Final CTA -->
   <Cta
-    title="Built with intelligence. Designed for everyday life."
-    lead="See what an AI-native studio can ship."
+    title="Start with PlanNEat."
+    lead="Free on Google Play and the App Store. Next week's meals planned in about ten minutes."
+    secondaryLabel="How they get built"
+    secondaryHref="/about"
+    placement="cta-home"
   />
 </BaseLayout>
 
 <style>
-  /* Hero */
+  /* --- Hero --- */
   .hero {
     position: relative;
     overflow: hidden;
-    padding-block: clamp(3rem, 7vw, 6rem) clamp(3rem, 7vw, 5rem);
+    padding-block: clamp(3rem, 7vw, 6rem) clamp(3.5rem, 8vw, 6rem);
   }
   .hero__inner {
     position: relative;
@@ -197,9 +173,10 @@ const description = site.description;
   }
   .hero__h1 {
     font-size: var(--fs-hero);
-    margin-top: var(--sp-4);
+    margin-top: var(--sp-5);
+    max-width: 15ch;
   }
-  .hero__lead { margin-top: var(--sp-6); }
+  .hero__lead { margin-top: var(--sp-6); max-width: 46ch; }
   .hero__actions {
     margin-top: var(--sp-8);
     display: flex;
@@ -216,74 +193,64 @@ const description = site.description;
     justify-content: center;
   }
 
-  /* Stat strip */
-  .stats {
-    border-block: 1px solid var(--c-border);
-    background: var(--c-surface);
-  }
-  .stats__grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: var(--sp-6);
-    padding-block: var(--sp-8);
-  }
-  .stat {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-  }
-  .stat__value {
-    font-family: var(--ff-display);
-    font-weight: 700;
-    font-size: clamp(1.8rem, 1.2rem + 2vw, 2.6rem);
-    color: var(--c-text);
-    letter-spacing: -0.02em;
-  }
-  .stat__label {
-    font-family: var(--ff-mono);
-    font-size: 0.74rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--c-text-muted);
+  /* Let the phone push past the container edge on wide screens so the hero
+     isn't two tidy boxes sitting inside the same rectangle. */
+  @media (min-width: 1100px) {
+    .hero__visual {
+      justify-content: flex-end;
+      margin-right: calc(-1 * var(--gutter));
+    }
   }
 
-  .section--alt { background: var(--c-surface); border-block: 1px solid var(--c-border); }
-
-  /* Capabilities */
-  .cap__grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--sp-6);
+  /* --- Capabilities: hairline rows, not a row of cards --- */
+  .cap__list {
+    margin-top: calc(-1 * var(--sp-4));
   }
   .cap {
-    padding: var(--sp-6);
-    border-radius: var(--r-card);
-    border: 1px solid var(--c-border);
-    background: var(--c-surface);
+    border-top: 1px solid var(--c-border);
   }
-  .cap__icon {
-    display: inline-flex;
-    padding: 0.7rem;
-    border-radius: 12px;
-    background: rgba(109, 94, 246, 0.1);
+  .cap:last-child {
+    border-bottom: 1px solid var(--c-border);
+  }
+  .cap__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: var(--sp-6) var(--sp-12);
+    padding-block: var(--sp-8);
+    align-items: start;
+  }
+  .cap__title {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    font-size: var(--fs-h3);
+  }
+  .cap__title :global(.cap__icon) {
+    flex: none;
     color: var(--c-accent);
-    margin-bottom: var(--sp-4);
+    margin-top: 0.16em;
   }
-  .cap__title { font-size: var(--fs-h3); margin-bottom: var(--sp-2); }
-  .cap__body { color: var(--c-text-muted); font-size: var(--fs-small); }
+  .cap__body {
+    color: var(--c-text-muted);
+    max-width: 54ch;
+    padding-top: 0.2rem;
+  }
 
-  /* Products */
+  /* --- Products: the second card starts lower, both finish level --- */
   .prod__grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: var(--sp-6);
   }
+  @media (min-width: 901px) {
+    .prod__grid > :nth-child(2) { margin-top: var(--sp-12); }
+  }
 
-  /* Studio */
+  /* --- Studio --- */
   .studio__inner {
     display: grid;
-    grid-template-columns: 1.3fr 1fr;
-    gap: var(--sp-12);
+    grid-template-columns: 1.25fr 1fr;
+    gap: var(--sp-12) var(--sp-16);
     align-items: start;
   }
   .studio__prose p { color: var(--c-text-muted); margin-top: var(--sp-4); }
@@ -292,48 +259,37 @@ const description = site.description;
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    margin-top: var(--sp-6) !important;
-    color: var(--c-text) !important;
+    margin-top: var(--sp-6);
+    color: var(--c-text);
     font-weight: 500;
     font-size: var(--fs-small);
   }
   .studio__honesty :global(.icon) { color: var(--c-success); flex: none; }
 
-  .steps {
-    list-style: none;
-    margin: 0;
-    padding: var(--sp-8);
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-6);
-    border-radius: var(--r-card);
-    border: 1px solid var(--c-border);
-    background: var(--c-surface);
-    box-shadow: var(--shadow-sm);
-  }
-  .step { display: flex; gap: var(--sp-4); }
-  .step__n {
+  .studio__steps { padding-top: var(--sp-2); }
+  .studio__stepsh {
     font-family: var(--ff-mono);
+    font-size: var(--fs-eyebrow);
     font-weight: 500;
-    color: var(--c-accent);
-    font-size: 0.9rem;
-    padding-top: 0.15rem;
+    text-transform: uppercase;
+    letter-spacing: var(--track-label);
+    color: var(--c-text-muted);
+    margin-bottom: var(--sp-6);
+    padding-bottom: var(--sp-4);
+    border-bottom: 1px solid var(--c-border);
   }
-  .step__title { font-size: 1.05rem; margin-bottom: 0.2rem; }
-  .step__body { color: var(--c-text-muted); font-size: var(--fs-small); }
 
-  /* Belief */
+  /* --- Belief --- */
   .belief__inner { max-width: 720px; }
-  .belief__h { margin-top: var(--sp-3); }
-  .belief__lead { margin-top: var(--sp-4); }
+  .belief__h { max-width: 20ch; }
+  .belief__lead { margin-top: var(--sp-6); }
 
   @media (max-width: 900px) {
     .hero__inner { grid-template-columns: 1fr; }
     .studio__inner { grid-template-columns: 1fr; }
+    .cap__inner { grid-template-columns: 1fr; gap: var(--sp-3); padding-block: var(--sp-6); }
   }
   @media (max-width: 720px) {
-    .stats__grid { grid-template-columns: repeat(2, 1fr); gap: var(--sp-8) var(--sp-6); }
-    .cap__grid { grid-template-columns: 1fr; }
     .prod__grid { grid-template-columns: 1fr; }
   }
 </style>

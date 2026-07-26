@@ -2,6 +2,6 @@
    This file documents the families/weights in use; the actual @font-face
    declarations are pulled in by the @fontsource CSS imports. */
 
-/* Space Grotesk — display / headings: 500, 600, 700
-   Inter           — body / UI:         400, 500
-   JetBrains Mono  — mono eyebrows:      500 */
+/* Geist Variable  — display AND body, 100–900 on one axis. Hierarchy comes
+                     from weight and size, not from a second family.
+   IBM Plex Mono   — section labels, step numbers, data:  400, 500 */

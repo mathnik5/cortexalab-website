@@ -63,7 +63,7 @@ const configured = waitlistForm.accessKey.length > 0;
   .wl__input {
     flex: 1 1 220px;
     padding: 0.75rem 1.1rem;
-    border-radius: var(--r-pill);
+    border-radius: var(--r-md);
     border: 1px solid var(--c-border-strong);
     background: var(--c-surface);
     color: var(--c-text);
@@ -74,16 +74,16 @@ const configured = waitlistForm.accessKey.length > 0;
   .wl__input:focus-visible {
     outline: none;
     border-color: var(--c-accent);
-    box-shadow: 0 0 0 3px rgba(109, 94, 246, 0.18);
+    box-shadow: 0 0 0 3px var(--c-accent-tint);
   }
   .wl__btn {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
     padding: 0.75rem 1.35rem;
-    border-radius: var(--r-pill);
+    border-radius: var(--r-md);
     background: var(--c-accent);
-    color: #fff;
+    color: var(--c-on-accent);
     border: 0;
     font-family: var(--ff-body);
     font-weight: 500;
@@ -92,7 +92,8 @@ const configured = waitlistForm.accessKey.length > 0;
     white-space: nowrap;
     transition: background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
   }
-  .wl__btn:hover:not(:disabled) { background: var(--c-accent-700); color: #fff; transform: translateY(-1px); }
+  .wl__btn:hover:not(:disabled) { background: var(--c-accent-700); color: var(--c-on-accent); transform: translateY(-1px); }
+  .wl__btn:active:not(:disabled) { transform: translateY(0) scale(0.985); }
   .wl__btn:disabled { opacity: 0.65; cursor: default; }
   .wl__btn--solo { text-decoration: none; }
   .wl__msg {

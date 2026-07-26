@@ -1,12 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CompanyFacts from '../components/CompanyFacts.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
 import Cta from '../components/Cta.astro';
-import Icon from '../components/Icon.astro';
 
 import { site, placeholders, addressParts } from '../data/site';
 import { links } from '../data/links';
-import { process } from '../data/company';
 
 const orgJsonLd = {
   '@context': 'https://schema.org',
@@ -25,70 +24,56 @@ const orgJsonLd = {
 
 const title = `How we build | ${site.wordmark}`;
 const description =
-  'CortexaLab is a lean, AI-native studio: one founder, an AI-augmented production pipeline, and real apps shipping on two app stores.';
+  'CortexaLab is one person: Nikhil Mathew designs, builds and ships both apps, with AI tools doing the volume work. Two apps live on Google Play and the App Store.';
 ---
 <BaseLayout title={title} description={description} jsonLd={orgJsonLd}>
   <section class="section ahead">
-    <div class="container" data-reveal>
-      <p class="eyebrow">How we build</p>
+    <div class="container ahead__inner" data-reveal="lg">
       <h1 class="ahead__h">How we build</h1>
       <p class="lead">
-        A modern, lean studio with enormous leverage, and a human in control of
-        every decision.
+        One person, two apps, and a set of AI tools doing the volume work.
       </p>
     </div>
   </section>
 
-  <section class="section section--alt">
-    <div class="container prose" data-reveal>
+  <section class="section section--ruled">
+    <div class="container prose">
       <p>
-        CortexaLab is deliberately small. {site.founder} designs, builds, and ships
-        every product, working alongside modern AI tools as a full production team.
-        It is a new way to make software: lean, fast, and AI-native from the first
-        line of code to the last pixel.
+        CortexaLab is one person. {site.founder} does the product design, the
+        engineering, the copy, the store listings and the support email for both
+        {site.appName} and {site.secondAppName}.
       </p>
       <p>
-        We are an AI-native studio in two senses. AI lives inside our apps, doing
-        the tedious thinking for the people who use them. And AI is how we make
-        those apps: product design, engineering, copy, and release work are all
-        AI-augmented, using tools like Codex, Cursor, and Claude Code.
+        AI-native means two things here. Inside the apps, AI does work you would
+        otherwise do by hand: assembling a week of meals, looking up what goes into
+        a dish, writing a recipe on request. Behind them, AI does the volume work of
+        building. Codex, Cursor and Claude Code write code, draft copy and prepare
+        releases.
       </p>
       <p>
-        That leverage is why one person can ship polished, store-grade apps on both
-        Google Play and the App Store, and keep shipping. We think this is what the
-        next generation of software companies looks like: small teams doing a few
-        things exceptionally well.
+        That is why one person can keep two apps live on Google Play and the App
+        Store at the same time. It is probably close to what a lot of small software
+        companies will look like shortly: three or four people with the output of
+        thirty, deliberately doing very little.
       </p>
       <p>
-        Being small is not an apology; it is the point. But leverage never means
-        cutting corners. AI assists, and a human owns every decision and reviews
-        every release before it reaches real people.
+        Being small is the point, not an apology. It has real costs. Features land
+        slower than they would with a team, and there is nobody to cover a bad week.
+        In exchange, nothing ships that one person has not read end to end.
       </p>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <h2 class="h3 process__h" data-reveal>How a product gets made</h2>
-      <ol class="steps" data-reveal-stagger>
-        {process.map((step) => (
-          <li class="step">
-            <span class="step__n">{step.n}</span>
-            <div>
-              <h3 class="step__title">{step.title}</h3>
-              <p class="step__body">{step.body}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-      <p class="honesty" data-reveal>
-        <Icon name="check" size={16} /> AI assists; the founder stays in control.
-        Every decision is human-reviewed.
-      </p>
+  <section class="section section--ruled">
+    <div class="container process">
+      <h2 class="h3 process__h">How a product gets made</h2>
+      <div class="process__body">
+        <ProcessSteps />
+      </div>
     </div>
   </section>
 
-  <section class="section section--alt">
+  <section class="section section--ruled">
     <div class="container">
       <h2 class="h2 facts__h" data-reveal>The company</h2>
       <CompanyFacts />
@@ -96,40 +81,37 @@ const description =
   </section>
 
   <Cta
-    title="An AI-native studio, shipping for real."
-    lead="See the products, or get in touch with the founder."
+    title="Questions about any of this?"
+    lead="You will get a reply from the person who wrote the code."
+    primaryLabel="Email the founder"
+    primaryHref={`mailto:${placeholders.email.value}`}
+    primaryExternal={false}
+    secondaryLabel="See both apps"
+    secondaryHref="/products"
+    placement="cta-about"
   />
 </BaseLayout>
 
 <style>
-  .ahead__h { margin: var(--sp-3) 0 var(--sp-4); font-size: var(--fs-hero); }
-  .prose { max-width: 760px; }
+  .ahead__inner { max-width: 46ch; }
+  .ahead__h { margin-bottom: var(--sp-5); font-size: var(--fs-hero); }
+
+  .prose { max-width: 68ch; }
   .prose p { color: var(--c-text-muted); font-size: var(--fs-lead); margin-bottom: var(--sp-6); }
   .prose p:last-child { margin-bottom: 0; }
 
-  .process__h { margin-bottom: var(--sp-8); }
-  .steps {
-    list-style: none; margin: 0; padding: 0;
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-6);
+  /* Heading sits in a narrow left column, the sequence in the wide one. */
+  .process {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    gap: var(--sp-8) var(--sp-12);
+    align-items: start;
   }
-  .step {
-    display: flex; gap: var(--sp-4);
-    padding: var(--sp-6);
-    border: 1px solid var(--c-border);
-    border-radius: var(--r-card);
-    background: var(--c-surface);
-  }
-  .step__n { font-family: var(--ff-mono); color: var(--c-accent); font-size: 0.9rem; }
-  .step__title { font-size: 1.05rem; margin-bottom: 0.2rem; }
-  .step__body { color: var(--c-text-muted); font-size: var(--fs-small); }
-  .honesty {
-    display: flex; align-items: center; gap: 0.5rem;
-    margin-top: var(--sp-8); font-weight: 500; font-size: var(--fs-small);
-  }
-  .honesty :global(.icon) { color: var(--c-success); flex: none; }
+  .process__h { max-width: 12ch; }
+
   .facts__h { margin-bottom: var(--sp-8); }
 
   @media (max-width: 820px) {
-    .steps { grid-template-columns: 1fr; }
+    .process { grid-template-columns: 1fr; gap: var(--sp-6); }
   }
 </style>

@@ -42,7 +42,7 @@ const target = external ? '_blank' : undefined;
     align-items: center;
     gap: 0.5rem;
     padding: 0.7rem 1.25rem;
-    border-radius: var(--r-pill);
+    border-radius: var(--r-md);
     font-family: var(--ff-body);
     font-weight: 500;
     font-size: var(--fs-small);
@@ -59,17 +59,21 @@ const target = external ? '_blank' : undefined;
   .btn:hover {
     transform: translateY(-1px);
   }
+  /* Pressed: settle back down and compress slightly, so a tap feels physical. */
+  .btn:active {
+    transform: translateY(0) scale(0.985);
+  }
   .btn :global(.icon) {
     flex: none;
   }
 
   .btn--primary {
     background: var(--c-accent);
-    color: #fff;
+    color: var(--c-on-accent);
   }
   .btn--primary:hover {
     background: var(--c-accent-700);
-    color: #fff;
+    color: var(--c-on-accent);
   }
 
   .btn--secondary {

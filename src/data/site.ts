@@ -17,13 +17,15 @@ export const site = {
   wordmark: 'CortexaLab',
   /** Flagship app name casing, used everywhere. */
   appName: 'PlanNEat',
+  /** Second app. Working name — swap this one constant when it is final. */
+  secondAppName: 'GetSorted',
 
   legalName: 'CortexaLab Pvt Ltd',
   domain: 'https://cortexalab.com',
 
-  tagline: 'AI-native productivity tools.',
+  tagline: 'Productivity apps that do the boring part.',
   description:
-    'CortexaLab is an independent studio building AI-native productivity apps that quietly remove the friction from everyday life. Makers of PlanNEat.',
+    'CortexaLab builds phone apps that take a decision off your plate. PlanNEat plans a week of Indian meals and writes the grocery list. One founder, Bengaluru.',
 
   founder: 'Nikhil Mathew',
 

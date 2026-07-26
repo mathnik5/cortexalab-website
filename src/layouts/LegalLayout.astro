@@ -17,7 +17,7 @@ const { title, description, heading, updated } = Astro.props;
         <h1 class="h2">{heading}</h1>
         <p class="legal__meta">Effective date: {updated}</p>
       </header>
-      <div class="legal__body" data-reveal>
+      <div class="legal__body">
         <slot />
       </div>
     </div>

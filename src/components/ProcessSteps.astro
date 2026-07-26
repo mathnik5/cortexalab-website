@@ -1,0 +1,68 @@
+---
+/**
+ * The three stages a product moves through. Numbered because this genuinely
+ * is a sequence — design precedes build precedes release. Rendered as a
+ * hairline-separated list rather than a row of cards, and shared by the home
+ * page and /about so the two can't drift apart.
+ */
+import { process } from '../data/company';
+---
+<ol class="steps" data-reveal-stagger>
+  {process.map((step) => (
+    <li class="step">
+      <span class="step__n" aria-hidden="true">{step.n}</span>
+      <div class="step__text">
+        <h3 class="step__title">{step.title}</h3>
+        <p class="step__body">{step.body}</p>
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 2.75rem 1fr;
+    gap: var(--sp-4);
+    padding-block: var(--sp-6);
+    border-top: 1px solid var(--c-border);
+  }
+
+  .step:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .step:last-child {
+    padding-bottom: 0;
+  }
+
+  .step__n {
+    font-family: var(--ff-mono);
+    font-weight: 500;
+    font-size: 0.78rem;
+    letter-spacing: var(--track-label);
+    color: var(--c-accent);
+    padding-top: 0.28rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .step__title {
+    font-size: 1.05rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .step__body {
+    color: var(--c-text-muted);
+    font-size: var(--fs-small);
+    max-width: 52ch;
+  }
+</style>

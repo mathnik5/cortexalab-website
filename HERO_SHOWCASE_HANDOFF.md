@@ -229,12 +229,3 @@ import HeroShowcase from '../components/HeroShowcase.astro';
   wide card crop. If you change aspect ratios, retune `top`, `width`, and the
   `rotate(-2deg)` on `.showcase__card`.
 
-## 6. Optional: the fully-animated CSS planner (no screenshots needed)
-
-PlanNEat also has a 100% CSS/HTML animated planner (`PlannerAnimation.astro`) that
-demonstrates drag → multi-select → copy → paste with finger/tap ripples and toasts,
-on a shared 15s loop. It needs NO images. It's larger (~1100 lines) and depends on the
-same token fallbacks plus `--font-display`/`--fw-display`. If cortexalab wants a
-live animated demo rather than a floating screenshot, ask for that file separately —
-it's a drop-in `.astro` component with the same self-contained structure.
-```

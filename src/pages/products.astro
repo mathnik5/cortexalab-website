@@ -7,7 +7,7 @@ import Icon from '../components/Icon.astro';
 
 import { site } from '../data/site';
 import { links } from '../data/links';
-import { products, planneat, habitApp } from '../data/products';
+import { planneat, getSorted } from '../data/products';
 
 const swJsonLd = {
   '@context': 'https://schema.org',
@@ -23,27 +23,25 @@ const swJsonLd = {
 
 const title = `Products | ${site.wordmark}`;
 const description =
-  "Focused apps that take everyday decisions off your plate. PlanNEat is live on Google Play and the App Store; a second app is in alpha.";
+  'PlanNEat plans a week of Indian meals and writes the grocery list, free on Google Play and the App Store. GetSorted keeps tasks, habits and time in one app, in alpha.';
 ---
 <BaseLayout title={title} description={description} jsonLd={swJsonLd}>
   <section class="section phead">
-    <div class="container" data-reveal>
-      <p class="eyebrow">Products</p>
+    <div class="container phead__inner" data-reveal="lg">
       <h1 class="phead__h">Products</h1>
       <p class="lead">
-        Focused apps that take everyday decisions off your plate. Here's what
-        we've shipped, and what's next.
+        One app is live and free. The other is in alpha. Both remove a chore you
+        repeat every week.
       </p>
     </div>
   </section>
 
-  <!-- PlanNEat expanded -->
-  <section class="section section--alt">
+  <section class="section section--ruled">
     <div class="container detail">
       <div class="detail__card" data-reveal>
         <ProductCard product={planneat} placement="products" />
       </div>
-      <div class="detail__features" data-reveal>
+      <div class="detail__features">
         <h2 class="h3">Inside {site.appName}</h2>
         <ul class="flist">
           {planneat.features?.map((f) => (
@@ -60,20 +58,19 @@ const description =
     </div>
   </section>
 
-  <!-- Productivity app expanded -->
-  <section class="section">
+  <section class="section section--ruled">
     <div class="container">
-      <header class="soon__head" data-reveal>
+      <header class="soon__head" data-reveal="lg">
         <p class="eyebrow">Next from the studio</p>
         <h2 class="h2">One app for tasks, habits, and time.</h2>
       </header>
-      <div class="soon" data-reveal>
+      <div class="soon">
         <div class="soon__card">
-          <ProductCard product={habitApp} placement="products" />
+          <ProductCard product={getSorted} placement="products" />
         </div>
         <div class="soon__copy">
           <ul class="flist">
-            {habitApp.features?.map((f) => (
+            {getSorted.features?.map((f) => (
               <li class="fitem">
                 <Icon name="check" size={18} class="fitem__i" />
                 <div>
@@ -84,9 +81,9 @@ const description =
             ))}
           </ul>
           <div class="soon__cta" id="waitlist">
-            <p class="soon__waitlabel">Want it when it lands?</p>
+            <p class="soon__waitlabel">Want it when it's ready?</p>
             <WaitlistForm />
-            <p class="soon__note">Early, honest, and in active development. We'll email you when it's ready to try.</p>
+            <p class="soon__note">It is early and it changes most weeks. We'll email you once, when there is something worth trying.</p>
           </div>
         </div>
       </div>
@@ -94,13 +91,17 @@ const description =
   </section>
 
   <Cta
-    title="Built with intelligence. Designed for everyday life."
-    lead="See what an AI-native studio can ship."
+    title={`${site.appName} is the one you can use today.`}
+    lead="Free on Google Play and the App Store, with everything unlocked."
+    secondaryLabel="Get in touch"
+    secondaryHref="/contact"
+    placement="cta-products"
   />
 </BaseLayout>
 
 <style>
-  .phead__h { margin: var(--sp-3) 0 var(--sp-4); font-size: var(--fs-hero); }
+  .phead__inner { max-width: 46ch; }
+  .phead__h { margin-bottom: var(--sp-5); font-size: var(--fs-hero); }
 
   .detail {
     display: grid;
@@ -116,7 +117,7 @@ const description =
   .fitem span { color: var(--c-text-muted); font-size: var(--fs-small); }
 
   .soon__head { max-width: 620px; margin-bottom: var(--sp-12); }
-  .soon__head h2 { margin: var(--sp-3) 0 var(--sp-4); }
+  .soon__head h2 { margin-top: var(--sp-4); max-width: 22ch; }
   .soon { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-12); align-items: start; }
   .soon__card { position: sticky; top: 96px; }
   .soon__cta { margin-top: var(--sp-8); scroll-margin-top: 96px; }

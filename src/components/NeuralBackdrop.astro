@@ -1,7 +1,8 @@
 ---
 /**
- * Decorative neural / node motif: cortex gradient wash + a faint connected-node
- * line art. Purely decorative (aria-hidden), very low opacity.
+ * Decorative node motif: a single faint radial in the accent hue plus
+ * connected-node line art. One colour, no gradient. Purely decorative
+ * (aria-hidden), very low opacity.
  */
 interface Props {
   variant?: 'light' | 'ink';
@@ -44,7 +45,7 @@ const { variant = 'light', class: cls = '' } = Astro.props;
   .wash {
     position: absolute;
     inset: -20%;
-    background: var(--wash-cortex);
+    background: var(--wash-accent);
   }
   .nodes {
     position: absolute;
@@ -52,6 +53,6 @@ const { variant = 'light', class: cls = '' } = Astro.props;
     width: 100%;
     height: 100%;
   }
-  .backdrop--light .nodes { color: var(--c-accent); opacity: 0.08; }
-  .backdrop--ink .nodes { color: var(--c-accent-300); opacity: 0.14; }
+  .backdrop--light .nodes { color: var(--c-accent); opacity: 0.07; }
+  .backdrop--ink .nodes { color: var(--c-accent-300); opacity: 0.11; }
 </style>

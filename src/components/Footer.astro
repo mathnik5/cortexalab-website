@@ -16,7 +16,7 @@ import { links } from '../data/links';
       <div class="footer__col">
         <h3 class="footer__h">Products</h3>
         <a href="/products">{site.appName}</a>
-        <a href="/products">Productivity app <span class="soon">(Coming soon)</span></a>
+        <a href="/products">{site.secondAppName} <span class="soon">(in alpha)</span></a>
       </div>
       <div class="footer__col">
         <h3 class="footer__h">Company</h3>
@@ -67,7 +67,7 @@ import { links } from '../data/links';
     object-fit: contain;
     flex: none;
     padding: 4px;
-    border-radius: 9px;
+    border-radius: var(--r-sm);
     background: var(--c-surface);
   }
   .footer__tag {
@@ -97,8 +97,12 @@ import { links } from '../data/links';
   .footer__col a {
     color: var(--c-text-onink);
     font-size: var(--fs-small);
+    width: max-content;
+    max-width: 100%;
+    transition: color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
   }
   .footer__col a:hover { color: var(--c-accent-300); }
+  .footer__col a:active { transform: scale(0.97); }
   .soon { color: var(--c-text-onink-muted); }
 
   .footer__legal {

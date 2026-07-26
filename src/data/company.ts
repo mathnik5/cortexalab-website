@@ -10,13 +10,6 @@ export const companyFacts = [
   { label: 'Founded', value: placeholders.founded.value, isPlaceholder: placeholders.founded.isPlaceholder },
 ] as const;
 
-export const stats = [
-  { value: '2', label: 'Products shipping / in build' },
-  { value: '2', label: 'App stores live' },
-  { value: '100%', label: 'AI-augmented production' },
-  { value: placeholders.founded.value, label: 'Founded' },
-] as const;
-
 export const process = [
   {
     n: '01',
@@ -37,18 +30,18 @@ export const process = [
 
 export const capabilities = [
   {
-    icon: 'sparkles',
-    title: 'AI-native by design',
-    body: 'Intelligence is the starting point of each product, not a feature bolted on at the end.',
+    icon: 'cpu',
+    title: 'AI only where it saves work',
+    body: 'Assembling a week of meals, looking up what goes into a dish, writing a recipe on request. If a feature works fine without a model, it does not get one.',
   },
   {
     icon: 'home',
-    title: 'Built for real routines',
-    body: 'We solve concrete daily problems for ordinary people (what to cook, how to keep a habit), not abstract enterprise workflows.',
+    title: 'Built for how people actually live',
+    body: 'PlanNEat plans the Indian way: roti or rice, a curry, a sabji. GetSorted assumes you will miss days, and does not wipe your progress when you do.',
   },
   {
-    icon: 'gem',
-    title: 'Crafted, not cluttered',
-    body: 'Premium through restraint. Every screen earns its place.',
+    icon: 'pen-tool',
+    title: 'Small on purpose',
+    body: 'Two apps, one person. Fewer features, finished properly, instead of a long list left half-done.',
   },
 ] as const;

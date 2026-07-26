@@ -67,7 +67,7 @@ const storeKey = (label: string): string | undefined => {
 <style>
   .pcard {
     position: relative;
-    border-radius: var(--r-card);
+    border-radius: var(--r-lg);
     padding: var(--sp-8);
     background: var(--c-surface);
     border: 1px solid var(--c-border);
@@ -76,17 +76,10 @@ const storeKey = (label: string): string | undefined => {
     display: flex;
     flex-direction: column;
     gap: var(--sp-3);
-    height: 100%;
-  }
-  .pcard::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 4px;
   }
 
-  /* PlanNEat reads in ITS OWN forest/cream brand */
-  .pcard--planneat::before { background: linear-gradient(90deg, var(--p-forest), var(--p-sage)); }
+  /* PlanNEat reads in ITS OWN forest/cream brand — carried by the product
+     name and its chips rather than by an accent bar across the top. */
   .pcard--planneat .pcard__name { color: var(--p-forest); }
   .pcard--planneat .chip {
     background: rgba(45, 80, 56, 0.07);
@@ -96,7 +89,6 @@ const storeKey = (label: string): string | undefined => {
   .pcard--planneat .plink { color: var(--p-forest); }
   .pcard--planneat .plink:hover { color: var(--p-clay); }
 
-  .pcard--soon::before { background: var(--grad-cortex); opacity: 0.5; }
   .pcard.is-placeholder { opacity: 0.92; }
   .pcard.is-placeholder .pcard__body,
   .pcard.is-placeholder .chip { color: var(--c-text-muted); }
@@ -125,8 +117,8 @@ const storeKey = (label: string): string | undefined => {
   .chip {
     font-size: 0.74rem;
     padding: 0.3rem 0.6rem;
-    border-radius: var(--r-chip);
-    background: rgba(14, 19, 32, 0.04);
+    border-radius: var(--r-sm);
+    background: rgba(21, 24, 28, 0.04);
     border: 1px solid var(--c-border);
     color: var(--c-text-muted);
   }
@@ -148,18 +140,21 @@ const storeKey = (label: string): string | undefined => {
     gap: 0.35rem;
     font-size: var(--fs-small);
     font-weight: 500;
+    transition: color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
   }
+  .plink:active { transform: scale(0.97); }
   .pwait {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
     padding: 0.6rem 1.1rem;
-    border-radius: var(--r-pill);
+    border-radius: var(--r-md);
     background: var(--c-accent);
-    color: #fff;
+    color: var(--c-on-accent);
     font-size: var(--fs-small);
     font-weight: 500;
     transition: background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
   }
-  .pwait:hover { background: var(--c-accent-700); color: #fff; transform: translateY(-1px); }
+  .pwait:hover { background: var(--c-accent-700); color: var(--c-on-accent); transform: translateY(-1px); }
+  .pwait:active { transform: translateY(0) scale(0.985); }
 </style>
