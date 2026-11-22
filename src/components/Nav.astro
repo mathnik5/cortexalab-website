@@ -34,28 +34,31 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
       </Button>
     </div>
 
-    <button class="nav__toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle menu">
+    <button type="button" class="nav__toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
       <Icon name="menu" size={24} class="i-menu" />
       <Icon name="x" size={24} class="i-close" />
     </button>
   </div>
 
-  <div class="nav__mobile" id="mobile-menu" data-menu>
-    <nav aria-label="Mobile">
-      {navLinks.map((l) => (
-        <a href={l.href} class="nav__mlink" aria-current={isCurrent(l.href) ? 'page' : undefined}>
-          {l.label}
-        </a>
-      ))}
-      <Button href={links.planneat.site} variant="primary" external store="planneat" placement="nav-mobile" class="nav__mcta">
-        View PlanNEat
-      </Button>
-    </nav>
+  <div class="nav__mobile" id="mobile-menu" data-menu inert>
+    <div class="nav__mobile-clip">
+      <nav aria-label="Mobile">
+        {navLinks.map((l) => (
+          <a href={l.href} class="nav__mlink" aria-current={isCurrent(l.href) ? 'page' : undefined}>
+            {l.label}
+          </a>
+        ))}
+        <Button href={links.planneat.site} variant="primary" external store="planneat" placement="nav-mobile" class="nav__mcta">
+          View PlanNEat
+        </Button>
+      </nav>
+    </div>
   </div>
 </header>
 
 <style>
   .nav {
+    --nav-height: 68px;
     position: sticky;
     top: 0;
     z-index: 100;
@@ -73,7 +76,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
     align-items: center;
     justify-content: space-between;
     gap: var(--sp-6);
-    height: 68px;
+    height: var(--nav-height);
   }
 
   .brand {
@@ -128,13 +131,17 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
     border: 0;
     color: var(--c-text);
     cursor: pointer;
-    padding: 0.3rem;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
     transition: color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
   }
   .nav__toggle:active { transform: scale(0.92); }
-  .nav__toggle .i-close { display: none; }
-  .nav__toggle[aria-expanded='true'] .i-menu { display: none; }
-  .nav__toggle[aria-expanded='true'] .i-close { display: block; }
+  .nav__toggle :global(.i-close) { display: none; }
+  .nav__toggle[aria-expanded='true'] :global(.i-menu) { display: none; }
+  .nav__toggle[aria-expanded='true'] :global(.i-close) { display: block; }
 
   .nav__mobile {
     display: none;
@@ -145,9 +152,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
     .nav__cta { display: none; }
     .nav__toggle { display: inline-flex; }
 
-    /* Animating grid rows 0fr -> 1fr measures the real content height, so
-       adding a nav item can never clip the panel the way a fixed max-height
-       would. */
+    /* Keep the animated grid item unpadded so its closed height can reach zero. */
     .nav__mobile {
       display: grid;
       grid-template-rows: 0fr;
@@ -158,12 +163,16 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
       grid-template-rows: 1fr;
       border-top-color: var(--c-border);
     }
+    .nav__mobile-clip {
+      min-height: 0;
+      overflow: hidden;
+    }
     .nav__mobile nav {
       display: flex;
       flex-direction: column;
       gap: var(--sp-2);
-      min-height: 0;
-      overflow: hidden;
+      max-height: calc(100dvh - var(--nav-height) - 2px);
+      overflow-y: auto;
       padding: var(--sp-4) var(--gutter) var(--sp-6);
     }
     .nav__mlink {
@@ -176,6 +185,6 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
       color: var(--c-accent);
     }
     .nav__mlink:active { color: var(--c-accent); }
-    .nav__mcta { margin-top: var(--sp-4); align-self: flex-start; }
+    .nav__mobile :global(.nav__mcta) { margin-top: var(--sp-4); align-self: flex-start; }
   }
 </style>

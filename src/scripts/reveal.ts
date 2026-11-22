@@ -47,7 +47,9 @@ function initMobileMenu(): void {
 
   const setOpen = (open: boolean) => {
     toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     menu.classList.toggle('is-open', open);
+    menu.inert = !open;
     document.body.classList.toggle('menu-open', open);
   };
 
@@ -59,8 +61,15 @@ function initMobileMenu(): void {
     a.addEventListener('click', () => setOpen(false)),
   );
 
+  window.matchMedia('(max-width: 820px)').addEventListener('change', (event) => {
+    if (!event.matches) setOpen(false);
+  });
+
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') setOpen(false);
+    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      toggle.focus();
+    }
   });
 }
 
