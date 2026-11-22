@@ -17,15 +17,15 @@ export const site = {
   wordmark: 'CortexaLab',
   /** Flagship app name casing, used everywhere. */
   appName: 'PlanNEat',
-  /** Second app. Working name — swap this one constant when it is final. */
-  secondAppName: 'GetSorted',
+  /** Second app name casing, used everywhere. */
+  secondAppName: 'Thrive',
 
   legalName: 'CortexaLab Pvt Ltd',
   domain: 'https://cortexalab.com',
 
   tagline: 'Productivity apps that do the boring part.',
   description:
-    'CortexaLab builds phone apps that take a decision off your plate. PlanNEat plans a week of Indian meals and writes the grocery list. One founder, Bengaluru.',
+    'CortexaLab builds PlanNEat for Indian meal planning and Thrive for tasks, habits, goals and time tracking. An independent app studio in Bengaluru.',
 
   founder: 'Nikhil Mathew',
 
@@ -55,21 +55,6 @@ export const placeholders = {
   phone: { value: '+91 83100 26174', isPlaceholder: false },
   jurisdiction: { value: 'India', isPlaceholder: false },
   legalEffectiveDate: { value: '13 August 2025', isPlaceholder: false },
-} as const;
-
-/**
- * Waitlist form (Web3Forms — static-site friendly, AJAX submit, no backend).
- * Get a free access key in ~30s at https://web3forms.com (enter the inbox you
- * want signups delivered to, e.g. info@cortexalab.com, and copy the key here).
- * The access key is SAFE to commit publicly: it can only deliver to your
- * verified email. While `accessKey` is empty, the form falls back to a mailto.
- */
-export const waitlistForm = {
-  accessKey: '4cf28114-ba35-41f9-84d8-a2a5f9d1f1f1', // safe to commit: delivers only to your verified email
-  endpoint: 'https://api.web3forms.com/submit',
-  subject: 'New waitlist signup: CortexaLab productivity app',
-  fallbackMailto:
-    'mailto:info@cortexalab.com?subject=Waitlist%3A%20CortexaLab%20productivity%20app',
 } as const;
 
 /** Structured address parts for JSON-LD PostalAddress (schema.org). */

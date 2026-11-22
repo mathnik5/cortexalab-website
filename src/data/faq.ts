@@ -6,14 +6,14 @@ export const faq = [
   },
   {
     q: 'What does CortexaLab build?',
-    a: 'AI-native productivity apps for everyday life. Our flagship app, PlanNEat, plans a week of home-style Indian meals and builds the grocery list. A second product, an AI-native productivity app, is in alpha.',
+    a: 'PlanNEat plans a week of home-style Indian meals and builds the grocery list. Thrive combines tasks, habits, goals and time tracking in one app.',
   },
   {
     q: 'What does "AI-native" actually mean here?',
-    a: 'AI is the starting point of each product, not a bolt-on. It is also how we build: design, engineering, copy and release work are all AI-augmented, with a human reviewing every decision.',
+    a: 'PlanNEat uses AI to assemble meal plans and suggest recipes. We also use AI tools for design, engineering and copy, with the founder reviewing each release.',
   },
   {
     q: 'How can I get in touch?',
-    a: 'Email us at the company address on the contact page, or reach PlanNEat support directly at support@planneat.in. You will hear back from the founder.',
+    a: 'The contact page lists where to email the studio, PlanNEat support and Thrive support. You will hear back from the founder.',
   },
 ] as const;

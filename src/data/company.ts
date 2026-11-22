@@ -37,7 +37,7 @@ export const capabilities = [
   {
     icon: 'home',
     title: 'Built for how people actually live',
-    body: 'PlanNEat plans the Indian way: roti or rice, a curry, a sabji. GetSorted assumes you will miss days, and does not wipe your progress when you do.',
+    body: 'PlanNEat plans meals around combinations like roti or rice with curry and sabji. Thrive gives credit for unplanned work and keeps the progress you’ve built through missed days.',
   },
   {
     icon: 'pen-tool',

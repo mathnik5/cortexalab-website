@@ -9,6 +9,7 @@ interface Props {
 }
 const { product, placement = 'products' } = Astro.props;
 const isPlanneat = product.id === 'planneat';
+const NameHeading = placement === 'products' ? 'h2' : 'h3';
 
 const storeKey = (label: string): string | undefined => {
   if (/google play/i.test(label)) return 'google_play';
@@ -16,12 +17,12 @@ const storeKey = (label: string): string | undefined => {
   return undefined;
 };
 ---
-<article class={`pcard ${isPlanneat ? 'pcard--planneat' : 'pcard--soon'} ${product.isPlaceholder ? 'is-placeholder' : ''}`}>
+<article class:list={['pcard', { 'pcard--planneat': isPlanneat }]}>
   <div class="pcard__top">
     <Badge tone={product.status === 'live' ? 'live' : 'soon'}>{product.badge}</Badge>
   </div>
 
-  <h3 class="pcard__name">{product.name}</h3>
+  <NameHeading class="pcard__name">{product.name}</NameHeading>
   <p class="pcard__tagline">{product.tagline}</p>
   <p class="pcard__body">{product.body}</p>
 
@@ -29,39 +30,24 @@ const storeKey = (label: string): string | undefined => {
     {product.chips.map((c) => <li class="chip">{c}</li>)}
   </ul>
 
-  {product.isPlaceholder && (
-    <p class="pcard__note">Details coming soon. Full capabilities to be announced.</p>
-  )}
-
-  {product.cta && product.cta.length > 0 && (
-    <div class="pcard__cta">
-      {product.cta.map((c) => {
-        const store = storeKey(c.label);
-        return (
-          <a
-            href={c.href}
-            class="plink"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-store={store}
-            data-placement={store ? placement : undefined}
-          >
-            <span>{c.label}</span>
-            <Icon name="external-link" size={15} />
-          </a>
-        );
-      })}
-    </div>
-  )}
-
-  {product.waitlist && (
-    <div class="pcard__cta">
-      <a href={product.waitlist} class="pwait" data-placement={`waitlist-${placement}`}>
-        <Icon name="mail" size={16} />
-        <span>Join the waitlist</span>
-      </a>
-    </div>
-  )}
+  <div class="pcard__cta">
+    {product.cta.map((c) => {
+      const store = storeKey(c.label);
+      return (
+        <a
+          href={c.href}
+          class="plink"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-store={store}
+          data-placement={store ? placement : undefined}
+        >
+          <span>{c.label}</span>
+          <Icon name="external-link" size={15} />
+        </a>
+      );
+    })}
+  </div>
 </article>
 
 <style>
@@ -88,10 +74,6 @@ const storeKey = (label: string): string | undefined => {
   }
   .pcard--planneat .plink { color: var(--p-forest); }
   .pcard--planneat .plink:hover { color: var(--p-clay); }
-
-  .pcard.is-placeholder { opacity: 0.92; }
-  .pcard.is-placeholder .pcard__body,
-  .pcard.is-placeholder .chip { color: var(--c-text-muted); }
 
   .pcard__top { margin-bottom: var(--sp-2); }
   .pcard__name {
@@ -122,11 +104,6 @@ const storeKey = (label: string): string | undefined => {
     border: 1px solid var(--c-border);
     color: var(--c-text-muted);
   }
-  .pcard__note {
-    font-size: var(--fs-small);
-    color: var(--c-text-muted);
-    font-style: italic;
-  }
   .pcard__cta {
     margin-top: auto;
     padding-top: var(--sp-4);
@@ -143,18 +120,4 @@ const storeKey = (label: string): string | undefined => {
     transition: color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
   }
   .plink:active { transform: scale(0.97); }
-  .pwait {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.6rem 1.1rem;
-    border-radius: var(--r-md);
-    background: var(--c-accent);
-    color: var(--c-on-accent);
-    font-size: var(--fs-small);
-    font-weight: 500;
-    transition: background var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
-  }
-  .pwait:hover { background: var(--c-accent-700); color: var(--c-on-accent); transform: translateY(-1px); }
-  .pwait:active { transform: translateY(0) scale(0.985); }
 </style>

@@ -24,7 +24,7 @@ const orgJsonLd = {
 
 const title = `How we build | ${site.wordmark}`;
 const description =
-  'CortexaLab is one person: Nikhil Mathew designs, builds and ships both apps, with AI tools doing the volume work. Two apps live on Google Play and the App Store.';
+  'Nikhil Mathew designs and builds PlanNEat and Thrive at CortexaLab, an independent app studio in Bengaluru.';
 ---
 <BaseLayout title={title} description={description} jsonLd={orgJsonLd}>
   <section class="section ahead">
@@ -44,17 +44,14 @@ const description =
         {site.appName} and {site.secondAppName}.
       </p>
       <p>
-        AI-native means two things here. Inside the apps, AI does work you would
-        otherwise do by hand: assembling a week of meals, looking up what goes into
-        a dish, writing a recipe on request. Behind them, AI does the volume work of
-        building. Codex, Cursor and Claude Code write code, draft copy and prepare
-        releases.
+        Inside {site.appName}, AI assembles a week of meals, looks up what goes into
+        a dish and writes recipes on request. For both products, Codex, Cursor and
+        Claude Code help write code, draft copy and prepare releases.
       </p>
       <p>
-        That is why one person can keep two apps live on Google Play and the App
-        Store at the same time. It is probably close to what a lot of small software
-        companies will look like shortly: three or four people with the output of
-        thirty, deliberately doing very little.
+        {site.appName} is available on Google Play and the App Store. You can
+        <a href={links.thrive.site} target="_blank" rel="noopener noreferrer">explore {site.secondAppName}</a>
+        and sign up for early access on its website.
       </p>
       <p>
         Being small is the point, not an apology. It has real costs. Features land
@@ -99,6 +96,7 @@ const description =
   .prose { max-width: 68ch; }
   .prose p { color: var(--c-text-muted); font-size: var(--fs-lead); margin-bottom: var(--sp-6); }
   .prose p:last-child { margin-bottom: 0; }
+  .prose a { text-decoration: underline; }
 
   /* Heading sits in a narrow left column, the sequence in the wide one. */
   .process {

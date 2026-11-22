@@ -42,8 +42,8 @@ const description = site.description;
         <h1 class="hero__h1">Apps that make the small decisions for you.</h1>
         <p class="lead hero__lead">
           CortexaLab is one person. {site.appName} plans a week of Indian meals and
-          writes the grocery list. {site.secondAppName} keeps tasks, habits and time
-          in one place. Both use AI where it saves real work, and nowhere else.
+          writes the grocery list. {site.secondAppName} brings tasks, habits, goals
+          and time together so you can see everything you got done.
         </p>
         <div class="hero__actions">
           <Button href="#products" variant="primary" icon="arrow-down">See both apps</Button>
@@ -51,7 +51,9 @@ const description = site.description;
         </div>
         <p class="hero__trust">
           {site.appName} is free on Google Play and the App Store.
-          {site.secondAppName} is in alpha.
+          <a href={links.thrive.earlyAccess} target="_blank" rel="noopener noreferrer">
+            Sign up for {site.secondAppName} early access.
+          </a>
         </p>
       </div>
       <div class="hero__visual">
@@ -86,10 +88,7 @@ const description = site.description;
 
   <section id="products" class="section">
     <div class="container">
-      <SectionHeader
-        eyebrow="Our products"
-        title="One shipped, one in alpha."
-      />
+      <SectionHeader title="Our products" />
       <div class="prod__grid" data-reveal-stagger>
         {products.map((p) => <ProductCard product={p} placement="home" />)}
       </div>
@@ -188,6 +187,7 @@ const description = site.description;
     font-size: var(--fs-small);
     color: var(--c-text-muted);
   }
+  .hero__trust a { text-decoration: underline; }
   .hero__visual {
     display: flex;
     justify-content: center;

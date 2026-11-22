@@ -15,8 +15,8 @@ import { links } from '../data/links';
     <nav class="footer__cols" aria-label="Footer">
       <div class="footer__col">
         <h3 class="footer__h">Products</h3>
-        <a href="/products">{site.appName}</a>
-        <a href="/products">{site.secondAppName} <span class="soon">(in alpha)</span></a>
+        <a href="/products#planneat">{site.appName}</a>
+        <a href={links.thrive.site} target="_blank" rel="noopener noreferrer">{site.secondAppName}</a>
       </div>
       <div class="footer__col">
         <h3 class="footer__h">Company</h3>
@@ -103,7 +103,6 @@ import { links } from '../data/links';
   }
   .footer__col a:hover { color: var(--c-accent-300); }
   .footer__col a:active { transform: scale(0.97); }
-  .soon { color: var(--c-text-onink-muted); }
 
   .footer__legal {
     display: flex;

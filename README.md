@@ -1,7 +1,7 @@
 # CortexaLab Website
 
 The company website for **CortexaLab Pvt Ltd** — an independent, AI-native product
-studio and the maker of **PlanNEat**. Built as a fast, static, multi-page site with
+studio and the maker of **PlanNEat** and **Thrive**. Built as a fast, static, multi-page site with
 a distinct "AI studio" identity (ink + indigo), deployed to `cortexalab.com`.
 
 ## Tech stack
@@ -42,7 +42,7 @@ Legitimacy and contact details ship as clearly-marked placeholders. Update them 
 one place: **`src/data/site.ts`** (`placeholders` object — CIN, registered address,
 phone, founded year, company email, jurisdiction, legal effective date) and flip
 `analytics.enabled` once a **new** GA4 Measurement ID is issued (do not reuse
-PlanNEat's). The habit-tracker product copy lives in `src/data/products.ts`.
+PlanNEat's). The product copy for both apps lives in `src/data/products.ts`.
 
 ## Deployment (GitHub Pages)
 

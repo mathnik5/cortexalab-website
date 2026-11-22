@@ -1,5 +1,7 @@
 /** Outbound links — single source of truth. */
 
+const thriveSite = 'https://thriveapp.in';
+
 export const links = {
   planneat: {
     site: 'https://planneat.in',
@@ -10,6 +12,13 @@ export const links = {
     packageId: 'com.nikhil.mealplanner',
     supportEmail: 'support@planneat.in',
     helloEmail: 'hello@planneat.in',
+  },
+  thrive: {
+    site: thriveSite,
+    features: `${thriveSite}/features`,
+    earlyAccess: `${thriveSite}/#early-access`,
+    privacy: `${thriveSite}/privacy`,
+    supportEmail: 'support@cortexalab.com',
   },
   nav: [
     { label: 'Products', href: '/products' },
