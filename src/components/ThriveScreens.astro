@@ -1,0 +1,91 @@
+---
+/*
+ * A row of real Thrive screenshots, each in the same CSS-drawn phone frame the
+ * PlanNEat hero uses (slimmer bezel). Captured from the app on an iPhone-size
+ * canvas (1320×2868). On narrow screens the row scrolls sideways with snap.
+ */
+import { Image } from 'astro:assets';
+import queue from '../assets/screenshots/thrive-queue.png';
+import completed from '../assets/screenshots/thrive-completed.png';
+import progress from '../assets/screenshots/thrive-progress.png';
+import focus from '../assets/screenshots/thrive-focus.png';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+
+const screens = [
+  { src: queue, caption: 'Queue', alt: 'Thrive Queue screen listing pending tasks and habits for today with a daily progress ring' },
+  { src: completed, caption: 'Completed timeline', alt: 'Thrive calendar showing the day’s completed sessions as time blocks' },
+  { src: progress, caption: 'Progress history', alt: 'Thrive progress history with a cumulative score and a 30-day score trend' },
+  { src: focus, caption: 'Focus timer', alt: 'Thrive focus mode running a stopwatch for a deep work session' },
+];
+---
+<div class:list={['tscreens', className]} data-reveal-stagger>
+  {screens.map((s) => (
+    <figure class="tscreen">
+      <div class="tscreen__frame">
+        <Image
+          class="tscreen__img"
+          src={s.src}
+          alt={s.alt}
+          widths={[220, 440, 660]}
+          sizes="(max-width: 720px) 58vw, 220px"
+          loading="lazy"
+        />
+      </div>
+      <figcaption class="tscreen__cap">{s.caption}</figcaption>
+    </figure>
+  ))}
+</div>
+
+<style>
+  .tscreens {
+    --frame: #15181c;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--sp-6);
+  }
+  .tscreen { margin: 0; }
+  .tscreen__frame {
+    aspect-ratio: 1320 / 2868;
+    background: var(--frame);
+    border-radius: 28px;
+    padding: 7px;
+    box-shadow: var(--shadow-md);
+  }
+  .tscreen__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 22px;
+    background: #fff;
+  }
+  .tscreen__cap {
+    margin-top: var(--sp-3);
+    text-align: center;
+    font-family: var(--ff-mono);
+    font-size: var(--fs-eyebrow);
+    letter-spacing: var(--track-label);
+    text-transform: uppercase;
+    color: var(--c-text-muted);
+  }
+
+  @media (max-width: 720px) {
+    .tscreens {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 58%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: var(--sp-4);
+      margin-inline: calc(-1 * var(--gutter));
+      padding-inline: var(--gutter);
+      scroll-padding-inline: var(--gutter);
+    }
+    .tscreen { scroll-snap-align: start; }
+  }
+</style>

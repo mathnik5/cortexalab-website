@@ -4,6 +4,7 @@ import ProductCard from '../components/ProductCard.astro';
 import Button from '../components/Button.astro';
 import Cta from '../components/Cta.astro';
 import Icon from '../components/Icon.astro';
+import ThriveScreens from '../components/ThriveScreens.astro';
 
 import { site } from '../data/site';
 import { links } from '../data/links';
@@ -73,6 +74,12 @@ const description =
           )}
         </div>
       </div>
+      {product === thrive && (
+        <div class="container shots">
+          <h3 class="shots__h">{product.name} on a phone</h3>
+          <ThriveScreens />
+        </div>
+      )}
     </section>
   ))}
 
@@ -105,6 +112,18 @@ const description =
   .fitem__i { color: var(--c-success); flex: none; margin-top: 0.15rem; }
   .fitem strong { display: block; font-size: var(--fs-body); }
   .fitem span { color: var(--c-text-muted); font-size: var(--fs-small); }
+  .shots { margin-top: var(--sp-16); }
+  .shots__h {
+    font-family: var(--ff-mono);
+    font-size: var(--fs-eyebrow);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: var(--track-label);
+    color: var(--c-text-muted);
+    margin-bottom: var(--sp-6);
+    padding-bottom: var(--sp-4);
+    border-bottom: 1px solid var(--c-border);
+  }
   .detail__features :global(.feature-link) { margin-top: var(--sp-6); }
 
   @media (min-width: 821px) and (min-height: 650px) {

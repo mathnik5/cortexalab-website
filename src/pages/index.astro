@@ -9,6 +9,7 @@ import Button from '../components/Button.astro';
 import Icon from '../components/Icon.astro';
 import NeuralBackdrop from '../components/NeuralBackdrop.astro';
 import HeroShowcase from '../components/HeroShowcase.astro';
+import ThriveScreens from '../components/ThriveScreens.astro';
 
 import { site, placeholders, addressParts } from '../data/site';
 import { links } from '../data/links';
@@ -91,6 +92,10 @@ const description = site.description;
       <SectionHeader title="Our products" />
       <div class="prod__grid" data-reveal-stagger>
         {products.map((p) => <ProductCard product={p} placement="home" />)}
+      </div>
+      <div class="prod__shots">
+        <h3 class="prod__shotsh">Inside {site.secondAppName}</h3>
+        <ThriveScreens />
       </div>
     </div>
   </section>
@@ -244,6 +249,19 @@ const description = site.description;
   }
   @media (min-width: 901px) {
     .prod__grid > :nth-child(2) { margin-top: var(--sp-12); }
+  }
+
+  .prod__shots { margin-top: var(--sp-16); }
+  .prod__shotsh {
+    font-family: var(--ff-mono);
+    font-size: var(--fs-eyebrow);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: var(--track-label);
+    color: var(--c-text-muted);
+    margin-bottom: var(--sp-6);
+    padding-bottom: var(--sp-4);
+    border-bottom: 1px solid var(--c-border);
   }
 
   /* --- Studio --- */
