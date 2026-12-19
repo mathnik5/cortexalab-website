@@ -2,7 +2,7 @@
 export const faq = [
   {
     q: 'Is CortexaLab a real, registered company?',
-    a: 'Yes. CortexaLab Pvt Ltd is a private limited company registered in India. It owns and operates consumer software products, including PlanNEat, which is live on Google Play and the App Store.',
+    a: 'Yes. Cortexalab Private Limited is a private limited company registered in India. It owns and operates consumer software products, including PlanNEat, which is live on Google Play and the App Store.',
   },
   {
     q: 'What does CortexaLab build?',

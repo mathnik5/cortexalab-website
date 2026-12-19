@@ -20,7 +20,7 @@ export const planneat: Product = {
   status: 'live',
   badge: 'LIVE',
   tagline: 'Plan Indian meals with AI.',
-  body: 'PlanNEat plans a whole week of home-style Indian meals and builds your grocery list in minutes. It starts with 800+ preloaded dishes across 50+ regional cuisines, learns how your household eats, and lets AI assemble a balanced week, then auto-generates a deduplicated shopping list. Everything free right now.',
+  body: 'PlanNEat plans a whole week of home-style Indian meals and builds your grocery list in minutes. It starts with 800+ preloaded dishes across 50+ regional cuisines, learns how your household eats, and lets AI assemble a balanced week, then auto-generates a deduplicated shopping list. More than 10,000 people have signed up, almost 9 in 10 of them without an ad. Everything free right now.',
   chips: ['800+ dishes', '50+ cuisines', 'AI weekly planning', 'Auto grocery list'],
   features: [
     {

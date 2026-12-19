@@ -20,7 +20,7 @@ export const site = {
   /** Second app name casing, used everywhere. */
   secondAppName: 'Thrive',
 
-  legalName: 'CortexaLab Pvt Ltd',
+  legalName: 'Cortexalab Private Limited',
   domain: 'https://cortexalab.com',
 
   tagline: 'Productivity apps that do the boring part.',
